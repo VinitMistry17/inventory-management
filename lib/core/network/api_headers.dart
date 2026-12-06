@@ -7,6 +7,7 @@ Future<Map<String, String>> getAuthHeaders(Ref ref) async {
   return {
     "Authorization": "Bearer $token",
     "Content-Type": "application/json",
+    'Accept': 'application/json'
   };
 }
 

@@ -189,7 +189,9 @@ class _AlertBanner extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                "$name expires in $daysLeft days",
+                daysLeft <= 0
+                    ? "$name is Expired"
+                    : "$name expires in $daysLeft days",
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),

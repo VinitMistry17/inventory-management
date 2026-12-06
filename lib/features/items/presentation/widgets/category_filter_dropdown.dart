@@ -19,13 +19,17 @@ class CategoryFilterDropdown extends ConsumerWidget {
     return categoriesAsync.when(
       data: (categories) {
         return DropdownButtonFormField<int?>(
+          key: ValueKey(selectedCategoryId),
           initialValue: selectedCategoryId,
           decoration: const InputDecoration(
             labelText: "Category",
             isDense: true,
           ),
           items: [
-            const DropdownMenuItem<int?>(value: null, child: Text("All Categories")),
+            const DropdownMenuItem<int?>(
+              value: null,
+              child: Text("All Categories"),
+            ),
             ...categories.map((category) {
               return DropdownMenuItem<int?>(
                 value: category.id,

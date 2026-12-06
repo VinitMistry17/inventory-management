@@ -76,17 +76,35 @@ class AlertsScreen extends ConsumerWidget {
                           ),
                         );
                       },
-                      leading: CircleAvatar(
-                        backgroundColor: color.withValues(alpha: 0.15),
-                        child: Text(
-                          "${alert.daysLeft}",
-                          style: TextStyle(
-                            color: color,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
+                      leading: alert.daysLeft <= 0
+                          ? Container(
+                              width: 56,
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              decoration: BoxDecoration(
+                                color: color.withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                "Expired",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: color,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            )
+                          : CircleAvatar(
+                              backgroundColor: color.withValues(alpha: 0.15),
+                              child: Text(
+                                "${alert.daysLeft}",
+                                style: TextStyle(
+                                  color: color,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
                       title: Text(alert.name),
                       subtitle: Text(
                         categoryNames[alert.categoryId] ?? "Unknown",

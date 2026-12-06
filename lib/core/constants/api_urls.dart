@@ -1,6 +1,6 @@
 class ApiUrls {
   //base url
-  static const String baseUrl = "http://192.168.1.100:8001/api";
+  static const String baseUrl = "https://inventory-backend.wasmer.app/api";
 
   //Auth
   static const String loginUrl = "$baseUrl/login";

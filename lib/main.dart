@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:inventory_management/core/navigation/auth_gate.dart';
 import 'package:inventory_management/core/theme/app_theme.dart';
 import 'package:inventory_management/features/auth/presentation/screens/login_screen.dart';
 import 'package:inventory_management/features/auth/presentation/screens/register_screen.dart';
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
 
       themeMode: ThemeMode.system,
-      home: LoginScreen(),
+      home:  const AuthGate(),
     );
   }
 }

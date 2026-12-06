@@ -28,6 +28,7 @@ class ItemsRemoteDatasource {
       );
 
       final data = jsonDecode(response.body);
+      print("Get Categories:-----------${response.body}");
 
       if (response.statusCode == 200) {
         final categories = (data as List)
@@ -67,9 +68,7 @@ class ItemsRemoteDatasource {
         print('DEBUG SAVE ITEM -> parsed response: $data');
         return ItemResponseModel.fromJson(data);
       } else {
-        print(
-          'DEBUG SAVE ITEM -> error message: ${data['message'] ?? 'Failed to create item'}',
-        );
+        
         throw AppException(message: data['message'] ?? 'Failed to create item');
       }
     } on AppException {

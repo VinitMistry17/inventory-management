@@ -5,6 +5,7 @@ import 'package:inventory_management/features/items/presentation/providers/items
 import 'package:inventory_management/features/items/presentation/screens/items_screen.dart';
 import 'package:inventory_management/features/alerts/presentation/screens/alerts_screen.dart';
 import 'package:inventory_management/features/profile/presentation/screens/profile_screen.dart';
+import 'package:inventory_management/features/profile/presentation/providers/profile_providers.dart';
 import 'package:inventory_management/features/items/presentation/screens/add_item_screen.dart';
 import 'package:inventory_management/features/scan/presentation/screens/scan_screen.dart';
 
@@ -35,7 +36,15 @@ class _MainShellState extends ConsumerState<MainShell> {
   final List<String> _titles = const ["Home", "Items", "Alerts", "Profile"];
 
   void _onTabTapped(int index) {
+    if (index == 3) {
+      ref.invalidate(profileProvider);
+    }
     setState(() => _selectedIndex = index);
+  }
+
+  void _onItemsTabTapped() {
+    ref.read(itemsFilterProvider.notifier).setCategory(null);
+    _onTabTapped(1);
   }
 
   void _onScanTapped() {
@@ -81,7 +90,7 @@ class _MainShellState extends ConsumerState<MainShell> {
               icon: Icons.inventory_2_outlined,
               label: "Items",
               isSelected: _selectedIndex == 1,
-              onTap: () => _onTabTapped(1),
+              onTap: _onItemsTabTapped,
             ),
             const SizedBox(width: 48), // center FAB ke liye jagah
             _NavItem(

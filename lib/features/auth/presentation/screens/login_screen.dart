@@ -4,7 +4,6 @@ import 'package:inventory_management/core/constants/validators.dart';
 import 'package:inventory_management/core/errors/app_exception.dart';
 import 'package:inventory_management/core/navigation/main_shell.dart';
 import 'package:inventory_management/features/auth/presentation/providers/login_controller.dart';
-import 'package:inventory_management/features/auth/presentation/screens/home_screen.dart';
 import 'package:inventory_management/features/auth/presentation/screens/register_screen.dart';
 import 'package:inventory_management/features/auth/presentation/widgets/auth_button.dart';
 import 'package:inventory_management/features/auth/presentation/widgets/auth_text_field.dart';
@@ -106,7 +105,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   label: "Password",
                   hintText: "Enter your password",
                   controller: _pwController,
-                  obscureText: true,
+                  isPassword: true,
                   validator: (value) => Validators.passwordValidator(value),
                   onChanged: (value) {},
                 ),

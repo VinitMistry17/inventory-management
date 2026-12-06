@@ -4,7 +4,6 @@ import 'package:inventory_management/core/constants/validators.dart';
 import 'package:inventory_management/core/errors/app_exception.dart';
 import 'package:inventory_management/core/navigation/main_shell.dart';
 import 'package:inventory_management/features/auth/presentation/providers/register_controller.dart';
-import 'package:inventory_management/features/auth/presentation/screens/home_screen.dart';
 import 'package:inventory_management/features/auth/presentation/screens/login_screen.dart';
 import 'package:inventory_management/features/auth/presentation/widgets/auth_button.dart';
 import 'package:inventory_management/features/auth/presentation/widgets/auth_text_field.dart';
@@ -118,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     label: "Password",
                     hintText: "Enter your password",
                     controller: _pwController,
-                    obscureText: true,
+                    isPassword: true,
                     validator: (value) => Validators.passwordValidator(value),
                     onChanged: (value) {},
                   ),
@@ -128,7 +127,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     label: "Confirm Password",
                     hintText: "Re-enter your password",
                     controller: _confirmPwController,
-                    obscureText: true,
+                    isPassword: true,
                     validator: (value) => Validators.confirmPasswordValidator(
                       _pwController.text,
                       value,

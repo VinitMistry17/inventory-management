@@ -17,7 +17,7 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
   }
 
   Future<void> saveItem({
-    int? itemId, // 👈 naya — null = create, non-null = update
+    int? itemId, 
     required String name,
     required int categoryId,
     required String purchaseDate,
@@ -94,7 +94,7 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
         );
         _invalidateItemLists();
       } else {
-        // ---- CREATE MODE (jaisa pehle tha) ----
+        // ---- CREATE MODE ----
         final createItemUsecase = ref.read(createItemUsecaseProvider);
         final item = await createItemUsecase(request);
 
