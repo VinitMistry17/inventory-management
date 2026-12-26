@@ -17,7 +17,7 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
   }
 
   Future<void> saveItem({
-    int? itemId, 
+    int? itemId,
     required String name,
     required int categoryId,
     required String purchaseDate,
@@ -96,10 +96,17 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
       } else {
         // ---- CREATE MODE ----
         final createItemUsecase = ref.read(createItemUsecaseProvider);
-        final item = await createItemUsecase(request);
+        final item = await createItemUsecase(
+          request,
+          photos: photos,
+          document: document,
+        );
 
-        String? warning;
-        if (photos.isNotEmpty) {
+        final isQueuedOffline = item.id < 0;
+        String? warning = isQueuedOffline
+            ? 'Saved offline. It will upload automatically when you are back online.'
+            : null;
+        if (!isQueuedOffline && photos.isNotEmpty) {
           try {
             final uploadPhotosUsecase = ref.read(uploadPhotosUsecaseProvider);
             await uploadPhotosUsecase(item.id, photos);
@@ -107,7 +114,7 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
             warning = "Item saved, but photo upload failed.";
           }
         }
-        if (document != null) {
+        if (!isQueuedOffline && document != null) {
           try {
             final uploadDocumentUsecase = ref.read(
               uploadDocumentUsecaseProvider,
@@ -121,6 +128,8 @@ class AddItemController extends AsyncNotifier<AddItemResult?> {
         }
 
         state = AsyncValue.data(AddItemResult(item: item, warning: warning));
+        // All three providers now have local fallbacks, so refreshing them
+        // immediately shows the queued item without waiting for the network.
         _invalidateItemLists();
       }
     } catch (e, stack) {

@@ -13,10 +13,9 @@ class HomeRemoteDatasource {
   Future<DashboardModel> getDashboard() async {
     try {
       final headers = await getAuthHeaders(ref);
-      final response = await http.get(
-        Uri.parse(ApiUrls.dashboardUrl),
-        headers: headers,
-      );
+      final response = await http
+          .get(Uri.parse(ApiUrls.dashboardUrl), headers: headers)
+          .timeout(const Duration(seconds: 8));
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200) {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -22,10 +23,9 @@ class ItemsRemoteDatasource {
     try {
       final header = await getAuthHeaders(ref);
 
-      final response = await http.get(
-        Uri.parse(ApiUrls.categoriesUrl),
-        headers: header,
-      );
+      final response = await http
+          .get(Uri.parse(ApiUrls.categoriesUrl), headers: header)
+          .timeout(const Duration(seconds: 8));
 
       final data = jsonDecode(response.body);
       print("Get Categories:-----------${response.body}");
@@ -53,11 +53,13 @@ class ItemsRemoteDatasource {
 
       print('DEBUG SAVE ITEM -> request body: ${jsonEncode(request.toJson())}');
 
-      final response = await http.post(
-        Uri.parse(ApiUrls.itemsUrl),
-        headers: header,
-        body: jsonEncode(request.toJson()),
-      );
+      final response = await http
+          .post(
+            Uri.parse(ApiUrls.itemsUrl),
+            headers: header,
+            body: jsonEncode(request.toJson()),
+          )
+          .timeout(const Duration(seconds: 20));
 
       print('DEBUG SAVE ITEM -> statusCode: ${response.statusCode}');
       print('DEBUG SAVE ITEM -> body: ${response.body}');
@@ -68,15 +70,20 @@ class ItemsRemoteDatasource {
         print('DEBUG SAVE ITEM -> parsed response: $data');
         return ItemResponseModel.fromJson(data);
       } else {
-        
         throw AppException(message: data['message'] ?? 'Failed to create item');
       }
     } on AppException {
       print('DEBUG SAVE ITEM -> AppException: $this');
       rethrow;
+    } on SocketException catch (_) {
+      throw NetworkException();
+    } on http.ClientException catch (_) {
+      throw NetworkException();
+    } on TimeoutException catch (_) {
+      throw NetworkException();
     } catch (e) {
       print('DEBUG SAVE ITEM -> catch error: $e');
-      throw AppException(message: 'Network error. Please try again.');
+      throw NetworkException();
     }
   }
 
@@ -188,7 +195,9 @@ class ItemsRemoteDatasource {
       final headers = await getAuthHeaders(ref);
       final url = Uri.parse("${ApiUrls.itemsUrl}/$itemId");
 
-      final response = await http.get(url, headers: headers);
+      final response = await http
+          .get(url, headers: headers)
+          .timeout(const Duration(seconds: 8));
       print('DEBUG ITEM DETAIL -> statusCode: ${response.statusCode}');
       print('DEBUG ITEM DETAIL -> body: ${response.body}');
 
@@ -241,7 +250,9 @@ class ItemsRemoteDatasource {
       ).replace(queryParameters: queryParams);
       print('DEBUG GET ITEMS -> url: $url');
 
-      final response = await http.get(url, headers: headers);
+      final response = await http
+          .get(url, headers: headers)
+          .timeout(const Duration(seconds: 8));
       final data = jsonDecode(response.body);
       print('DEBUG GET ITEMS -> statusCode: ${response.statusCode}');
       print('DEBUG GET ITEMS -> body: ${response.body}');

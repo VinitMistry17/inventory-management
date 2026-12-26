@@ -13,13 +13,17 @@ class ProfileRemoteDatasource {
   Future<ProfileModel> getProfile() async {
     try {
       final headers = await getAuthHeaders(ref);
-      final response = await http.get(Uri.parse(ApiUrls.profileUrl), headers: headers);
+      final response = await http
+          .get(Uri.parse(ApiUrls.profileUrl), headers: headers)
+          .timeout(const Duration(seconds: 8));
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200) {
         return ProfileModel.fromJson(data);
       } else {
-        throw AppException(message: data['message'] ?? 'Failed to load profile');
+        throw AppException(
+          message: data['message'] ?? 'Failed to load profile',
+        );
       }
     } on AppException {
       rethrow;
@@ -39,7 +43,9 @@ class ProfileRemoteDatasource {
 
       if (response.statusCode != 200) {
         final data = jsonDecode(response.body);
-        throw AppException(message: data['message'] ?? 'Failed to update notifications');
+        throw AppException(
+          message: data['message'] ?? 'Failed to update notifications',
+        );
       }
     } on AppException {
       rethrow;
@@ -59,7 +65,9 @@ class ProfileRemoteDatasource {
 
       if (response.statusCode != 200) {
         final data = jsonDecode(response.body);
-        throw AppException(message: data['message'] ?? 'Failed to update reminder timing');
+        throw AppException(
+          message: data['message'] ?? 'Failed to update reminder timing',
+        );
       }
     } on AppException {
       rethrow;

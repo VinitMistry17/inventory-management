@@ -18,7 +18,15 @@ class CategoryModel {
       id: json['id'],
       name: json['name'],
       icon: json['icon'],
-      isCustom: isCustomValue == true || isCustomValue == 1 || isCustomValue == '1',
+      isCustom:
+          isCustomValue == true || isCustomValue == 1 || isCustomValue == '1',
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'icon': icon,
+    'is_custom': isCustom,
+  };
 }

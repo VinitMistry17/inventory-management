@@ -6,6 +6,7 @@ class ItemCard extends StatelessWidget {
   final String categoryName;
   final bool hasExpiry;
   final String? expiryDate;
+  final bool isOfflineCopy;
   final VoidCallback onTap;
 
   const ItemCard({
@@ -14,6 +15,7 @@ class ItemCard extends StatelessWidget {
     required this.categoryName,
     required this.hasExpiry,
     this.expiryDate,
+    this.isOfflineCopy = false,
     required this.onTap,
   });
 
@@ -56,26 +58,92 @@ class ItemCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(categoryName, style: Theme.of(context).textTheme.bodyMedium),
+                    Text(
+                      categoryName,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    _SyncStatus(isOfflineCopy: isOfflineCopy),
                   ],
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
-                  color: _badgeColor(status, colorScheme).withValues(alpha: 0.15),
+                  color: _badgeColor(
+                    status,
+                    colorScheme,
+                  ).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   _badgeText(status, expiryDate),
-                  style: TextStyle(color: _badgeColor(status, colorScheme), fontSize: 12, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    color: _badgeColor(status, colorScheme),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SyncStatus extends StatelessWidget {
+  final bool isOfflineCopy;
+
+  const _SyncStatus({required this.isOfflineCopy});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final color = isOfflineCopy
+        ? colors.onSurfaceVariant
+        : const Color(0xFF16834A);
+    final background = isOfflineCopy
+        ? colors.surfaceContainerHighest
+        : const Color(0xFF16834A).withValues(alpha: 0.10);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isOfflineCopy
+                ? Icons.cloud_off_outlined
+                : Icons.cloud_done_outlined,
+            size: 14,
+            color: color,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            isOfflineCopy ? 'Offline copy' : 'Up to date',
+            style: TextStyle(
+              color: color,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }

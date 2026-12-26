@@ -4,6 +4,7 @@ import '../../data/repositories/home_repository_impl.dart';
 import '../../data/models/dashboard_model.dart';
 import '../../domain/repositories/home_repository.dart';
 import '../../domain/usecases/get_dashboard_usecase.dart';
+import '../../../items/presentation/providers/items_providers.dart';
 
 final homeRemoteDatasourceProvider = Provider<HomeRemoteDatasource>((ref) {
   return HomeRemoteDatasource(ref);
@@ -11,7 +12,8 @@ final homeRemoteDatasourceProvider = Provider<HomeRemoteDatasource>((ref) {
 
 final homeRepositoryProvider = Provider<HomeRepository>((ref) {
   final datasource = ref.watch(homeRemoteDatasourceProvider);
-  return HomeRepositoryImpl(datasource);
+  final localDatasource = ref.watch(itemsLocalDatasourceProvider);
+  return HomeRepositoryImpl(datasource, localDatasource);
 });
 
 final getDashboardUsecaseProvider = Provider<GetDashboardUsecase>((ref) {

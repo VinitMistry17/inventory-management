@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:inventory_management/core/network/network_status.dart';
 import 'package:inventory_management/features/home/presentation/screens/home_screen.dart';
 import 'package:inventory_management/features/items/presentation/providers/items_filter_provider.dart';
+import 'package:inventory_management/features/items/presentation/providers/items_provider.dart';
+import 'package:inventory_management/features/home/presentation/providers/home_providers.dart';
+import 'package:inventory_management/features/alerts/presentation/providers/alerts_providers.dart';
 import 'package:inventory_management/features/items/presentation/screens/items_screen.dart';
 import 'package:inventory_management/features/alerts/presentation/screens/alerts_screen.dart';
 import 'package:inventory_management/features/profile/presentation/screens/profile_screen.dart';
 import 'package:inventory_management/features/profile/presentation/providers/profile_providers.dart';
 import 'package:inventory_management/features/items/presentation/screens/add_item_screen.dart';
+import 'package:inventory_management/features/items/presentation/providers/items_providers.dart';
 import 'package:inventory_management/features/scan/presentation/screens/scan_screen.dart';
 
 class MainShell extends ConsumerStatefulWidget {
@@ -18,6 +25,42 @@ class MainShell extends ConsumerStatefulWidget {
 
 class _MainShellState extends ConsumerState<MainShell> {
   int _selectedIndex = 0;
+  Timer? _pendingItemSyncTimer;
+  StreamSubscription<bool>? _networkSubscription;
+  final _networkStatus = NetworkStatus();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncPendingItems();
+      _pendingItemSyncTimer = Timer.periodic(
+        const Duration(seconds: 30),
+        (_) => _syncPendingItems(),
+      );
+      _networkSubscription = _networkStatus.onStatusChanged
+          .where((isOnline) => isOnline)
+          .listen((_) => _syncPendingItems());
+    });
+  }
+
+  @override
+  void dispose() {
+    _pendingItemSyncTimer?.cancel();
+    _networkSubscription?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _syncPendingItems() async {
+    final synced = await ref
+        .read(itemsRepositoryProvider)
+        .syncPendingItemCreates();
+    if (synced && mounted) {
+      ref.invalidate(itemsProvider);
+      ref.invalidate(dashboardProvider);
+      ref.invalidate(alertsProvider);
+    }
+  }
 
   // Scan (index 2) ko yahan include nahi kiya kyunki wo tab nahi hai, action hai
   List<Widget> get _screens => [

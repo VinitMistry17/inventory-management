@@ -13,7 +13,9 @@ class AlertsRemoteDatasource {
   Future<List<AlertModel>> getAlerts() async {
     try {
       final headers = await getAuthHeaders(ref);
-      final response = await http.get(Uri.parse(ApiUrls.alertsUrl), headers: headers);
+      final response = await http
+          .get(Uri.parse(ApiUrls.alertsUrl), headers: headers)
+          .timeout(const Duration(seconds: 8));
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200) {

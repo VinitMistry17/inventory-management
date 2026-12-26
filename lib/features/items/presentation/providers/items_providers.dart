@@ -4,6 +4,7 @@ import 'package:inventory_management/features/items/domain/usecases/delete_item_
 import 'package:inventory_management/features/items/domain/usecases/get_item_detail_usecase.dart';
 import 'package:inventory_management/features/items/domain/usecases/get_items_usecase.dart';
 import 'package:inventory_management/features/items/domain/usecases/update_item_usecase.dart';
+import '../../data/datasources/items_local_datasource.dart';
 import '../../data/datasources/items_remote_datasource.dart';
 import '../../data/repositories/items_repository_impl.dart';
 import '../../domain/repositories/items_repository.dart';
@@ -17,10 +18,15 @@ final itemsRemoteDatasourceProvider = Provider<ItemsRemoteDatasource>((ref) {
   return ItemsRemoteDatasource(ref);
 });
 
+final itemsLocalDatasourceProvider = Provider<ItemsLocalDatasource>((ref) {
+  return ItemsLocalDatasource();
+});
+
 // Step 2: Repository provider
 final itemsRepositoryProvider = Provider<ItemsRepository>((ref) {
   final datasource = ref.watch(itemsRemoteDatasourceProvider);
-  return ItemsRepositoryImpl(datasource);
+  final localDatasource = ref.watch(itemsLocalDatasourceProvider);
+  return ItemsRepositoryImpl(datasource, localDatasource);
 });
 
 // Step 3: Usecase providers — 4 alag, sab same repository use karte hain

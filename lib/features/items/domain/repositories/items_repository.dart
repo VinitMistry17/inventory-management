@@ -10,7 +10,12 @@ import 'package:inventory_management/features/items/data/models/photo_upload_res
 
 abstract class ItemsRepository {
   Future<List<CategoryModel>> getCategories();
-  Future<ItemResponseModel> createItem(AddItemRequestModel request);
+  Future<ItemResponseModel> createItem(
+    AddItemRequestModel request, {
+    List<File> photos = const [],
+    File? document,
+  });
+  Future<bool> syncPendingItemCreates();
   Future<PhotoUploadResponseModel> uploadPhotos(int itemId, List<File> photos);
   Future<DocumentUploadResponseModel> uploadDocument(int itemId, File document);
   Future<CategoryModel> createCategory(String name);

@@ -114,7 +114,18 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                                 categoryNames[item.categoryId] ?? "Unknown",
                             hasExpiry: item.hasExpiry,
                             expiryDate: item.expiryDate,
+                            isOfflineCopy: item.isOfflineCopy,
                             onTap: () {
+                              if (item.id < 0) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'This item is waiting to sync when you are back online.',
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(

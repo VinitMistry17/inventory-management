@@ -4,6 +4,7 @@ import '../../data/repositories/alerts_repository_impl.dart';
 import '../../data/models/alert_model.dart';
 import '../../domain/repositories/alerts_repository.dart';
 import '../../domain/usecases/get_alerts_usecase.dart';
+import '../../../items/presentation/providers/items_providers.dart';
 
 final alertsRemoteDatasourceProvider = Provider<AlertsRemoteDatasource>((ref) {
   return AlertsRemoteDatasource(ref);
@@ -11,7 +12,8 @@ final alertsRemoteDatasourceProvider = Provider<AlertsRemoteDatasource>((ref) {
 
 final alertsRepositoryProvider = Provider<AlertsRepository>((ref) {
   final datasource = ref.watch(alertsRemoteDatasourceProvider);
-  return AlertsRepositoryImpl(datasource);
+  final localDatasource = ref.watch(itemsLocalDatasourceProvider);
+  return AlertsRepositoryImpl(datasource, localDatasource);
 });
 
 final getAlertsUsecaseProvider = Provider<GetAlertsUsecase>((ref) {

@@ -43,4 +43,19 @@ class ItemDetailModel {
       qrCode: json['qr_code'],
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'category_id': categoryId,
+    'category_name': categoryName,
+    'purchase_date': purchaseDate,
+    'has_expiry': hasExpiry,
+    'expiry_date': expiryDate,
+    'price_paid': pricePaid,
+    'location': location,
+    'photos': photos,
+    'document_url': documentUrl,
+    'qr_code': qrCode,
+  };
 }

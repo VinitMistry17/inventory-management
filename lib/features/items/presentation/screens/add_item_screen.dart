@@ -136,6 +136,11 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
             if (_isEditMode) {
               // Update mode: Item Detail pe wapas jao
               Navigator.pop(context);
+            } else if (result.item.id < 0) {
+              // An offline item is already stored locally. Return to the
+              // existing shell instead of creating a new Home screen, whose
+              // dashboard requires a network request.
+              Navigator.pop(context);
             } else {
               // Create mode: Home pe jao, poora navigation stack clear karke
               Navigator.pushAndRemoveUntil(
